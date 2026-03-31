@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T212 Analytics</title>
+
+  <!-- Tailwind CSS (CDN — no build needed) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            profit: '#22c55e',
+            loss: '#ef4444',
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.4s ease-out',
+            'slide-in': 'slideIn 0.3s ease-out',
+          },
+          keyframes: {
+            fadeIn: { from: { opacity: 0, transform: 'translateY(8px)' }, to: { opacity: 1, transform: 'translateY(0)' } },
+            slideIn: { from: { opacity: 0, transform: 'translateX(-8px)' }, to: { opacity: 1, transform: 'translateX(0)' } },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Firebase (compat SDK — works as global scripts) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+
+  <style>
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.25); }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .chart-container { position: relative; width: 100%; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner { animation: spin 0.8s linear infinite; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen">
+
+  <!-- Loading screen (shown while CDN scripts load) -->
+  <div id="loading-screen" class="flex items-center justify-center min-h-screen">
+    <div class="text-center space-y-4">
+      <div class="w-12 h-12 border-2 border-zinc-700 border-t-white rounded-full spinner mx-auto"></div>
+      <p class="text-sm text-zinc-500">Loading T212 Analytics...</p>
+    </div>
+  </div>
+
+  <!-- Login Page -->
+  <div id="login-page" class="hidden min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md space-y-6 animate-fade-in" id="login-container"></div>
+  </div>
+
+  <!-- Main App Layout -->
+  <div id="main-app" class="hidden flex min-h-screen">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed left-0 top-0 h-screen w-56 border-r border-zinc-800/50 bg-zinc-900/80 backdrop-blur-sm flex flex-col z-40">
+      <!-- Logo -->
+      <div class="flex items-center gap-2.5 px-5 h-14 shrink-0">
+        <div class="w-8 h-8 rounded-lg bg-white flex items-center justify-center">
+          <svg class="w-4 h-4 text-zinc-900" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </div>
+        <div>
+          <div class="text-sm font-bold leading-tight">T212 Analytics</div>
+          <div class="text-[10px] text-zinc-500">Portfolio Dashboard</div>
+        </div>
+      </div>
+
+      <div class="h-px bg-zinc-800/50"></div>
+
+      <!-- Nav -->
+      <nav class="flex-1 p-2.5 space-y-0.5" id="sidebar-nav"></nav>
+
+      <div class="h-px bg-zinc-800/50"></div>
+
+      <!-- Bottom -->
+      <div class="p-2.5 space-y-0.5" id="sidebar-bottom"></div>
+    </aside>
+
+    <!-- Main content -->
+    <div class="ml-56 flex-1 flex flex-col min-h-screen">
+      <header id="app-header" class="sticky top-0 z-30 h-14 border-b border-zinc-800/50 bg-zinc-950/80 backdrop-blur-sm flex items-center justify-between px-6 shrink-0"></header>
+      <div id="page-content" class="flex-1 p-6"></div>
+    </div>
+  </div>
+
+  <!-- App JS (module) -->
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
